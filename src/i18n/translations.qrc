@@ -1,0 +1,26 @@
+<!-- Based on Raspberry Pi Imager, Copyright (C) Raspberry Pi Ltd, Apache License 2.0. Modified for Q4OS Imager: Copyright (C) 2026 Jupiter4 foundation -->
+<RCC>
+    <qresource prefix="/i18n">
+        <file>q4os-imager_de.qm</file>
+        <file>q4os-imager_en.qm</file>
+        <file>q4os-imager_fr.qm</file>
+        <file>q4os-imager_it.qm</file>
+        <file>q4os-imager_ko.qm</file>
+        <file>q4os-imager_nl.qm</file>
+        <file>q4os-imager_ru.qm</file>
+        <file>q4os-imager_sl.qm</file>
+        <file>q4os-imager_sk.qm</file>
+        <file>q4os-imager_tr.qm</file>
+        <file>q4os-imager_zh.qm</file>
+        <file>q4os-imager_ca.qm</file>
+        <file>q4os-imager_ja.qm</file>
+        <file>q4os-imager_cs.qm</file>
+        <file>q4os-imager_es.qm</file>
+        <file>q4os-imager_hu.qm</file>
+        <file>q4os-imager_pl.qm</file>
+        <file>q4os-imager_pt.qm</file>
+        <file>q4os-imager_he.qm</file>
+        <file>q4os-imager_id.qm</file>
+        <file>q4os-imager_uk.qm</file>
+    </qresource>
+</RCC>
