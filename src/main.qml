@@ -13,6 +13,7 @@ import "qmlcomponents"
 
 ApplicationWindow {
     id: window
+    property double osListTried: 0 /* when the list of systems was last asked for (ms) */
     visible: true
 
     /* The langbar (Language/Keyboard row, normally only shown in embedded
@@ -126,6 +127,11 @@ ApplicationWindow {
                         Layout.minimumHeight: 40
                         Layout.fillWidth: true
                         onClicked: {
+                            /* The list is loaded once, at the start. That failed (no network yet): only "Erase" and
+                               "Use custom" are there, so load it again now */
+                            if (osmodel.count <= 2 && Date.now() - osListTried > 10000) {
+                                fetchOSlistAgain()
+                            }
                             ospopup.open()
                             osswipeview.currentItem.forceActiveFocus()
                         }
@@ -1003,7 +1009,7 @@ ApplicationWindow {
     }
 
     /* Utility functions */
-    function httpRequest(url, callback) {
+    function httpRequest(url, callback, quiet) {
         var xhr = new XMLHttpRequest();
         xhr.timeout = 5000
         xhr.onreadystatechange = (function(x) {
@@ -1016,7 +1022,10 @@ ApplicationWindow {
                     }
                     else
                     {
-                        onError(qsTr("Error downloading OS list from Internet"))
+                        /* quiet: a repeated try; a PC without a network would get the message at every opening */
+                        if (!quiet) {
+                            onError(qsTr("Error downloading OS list from Internet"))
+                        }
                     }
                 }
             }
@@ -1201,8 +1210,20 @@ ApplicationWindow {
         }
     }
 
+    /* without a parameter: main.cpp connects a signal to it */
     function fetchOSlist() {
+        fetchOSlistEx(false)
+    }
+
+    function fetchOSlistAgain() {
+        fetchOSlistEx(true)
+    }
+
+    function fetchOSlistEx(quiet) {
+        osListTried = Date.now()
         httpRequest(imageWriter.constantOsListUrl(), function (x) {
+            if (osmodel.count > 2)
+                return /* an earlier request filled the list meanwhile */
             var o = JSON.parse(x.responseText)
             var oslist = oslistFromJson(o)
             if (oslist === false)
@@ -1233,7 +1254,7 @@ ApplicationWindow {
                     }
                 }
             }
-        })
+        }, quiet)
     }
 
     Timer {

@@ -1,5 +1,8 @@
 q4os-imager (1.7.7-a1) UNRELEASED; urgency=medium
 
   * Initial commit
+  * The list of systems is loaded again when "Choose OS" is opened and the
+    try at the program start had failed (no network yet); the list stayed at
+    "Erase" and "Use custom" until the program was started again
 
- -- Q4OS Team <q4os@q4os.org>  Wed, 30 Dec 2026 16:10:40 +0100
+ -- Q4OS Team <q4os@q4os.org>  Fri, 01 Jan 2027 10:49:10 +0100
